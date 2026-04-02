@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meet Agent Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="overlay"></div>
+    <div class="container">
+        <header>
+            <h1>Meet<span>Agent</span></h1>
+            <p>Autonomous Meeting Assistant</p>
+        </header>
+
+        <main>
+            <div class="card-grid">
+                <!-- Scheduler Card -->
+                <div class="card glass">
+                    <div class="card-header">
+                        <i class="fas fa-calendar-alt"></i>
+                        <h2>Schedule Meeting</h2>
+                    </div>
+                    <div class="form-group">
+                        <label for="meetUrl">Meeting URL</label>
+                        <input type="text" id="meetUrl" placeholder="https://meet.google.com/xxx-yyyy-zzz">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="startTime">Start Time</label>
+                            <input type="time" id="startTime">
+                        </div>
+                        <div class="form-group">
+                            <label for="stopTime">Stop Time</label>
+                            <input type="time" id="stopTime">
+                        </div>
+                    </div>
+                    <button id="btnSchedule" class="primary-btn">Schedule Agent</button>
+                    <button id="btnCancel" class="secondary-btn hidden">Cancel Schedule</button>
+                    <p id="scheduleMsg" class="status-msg"></p>
+                </div>
+
+                <!-- Status Card -->
+                <div class="card glass">
+                    <div class="card-header">
+                        <i class="fas fa-info-circle"></i>
+                        <h2>Live Status</h2>
+                    </div>
+                    <div class="status-indicator">
+                        <div id="statusDot" class="dot idle"></div>
+                        <h3 id="statusState">Idle</h3>
+                    </div>
+                    <p id="statusMsg">Ready for your next meeting.</p>
+                    <div class="progress-bar-container hidden" id="progressContainer">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+                    <p id="lastUpdated" class="mini-text">Last sync: --:--</p>
+                </div>
+            </div>
+
+            <!-- Diagnostics Card -->
+            <div class="card glass audio-diag">
+                <div class="card-header">
+                    <i class="fas fa-microphone"></i>
+                    <h2>Recording Diagnostics</h2>
+                </div>
+                <p>Ensure "Stereo Mix" is enabled to record meeting audio.</p>
+                <button id="btnCheckDevices" class="outline-btn">List Audio Devices</button>
+                <pre id="deviceList" class="hidden"></pre>
+            </div>
+
+            <!-- Sessions List -->
+            <div class="card glass">
+                <div class="card-header">
+                    <i class="fas fa-history"></i>
+                    <h2>Past Sessions</h2>
+                </div>
+                <div id="sessionList" class="session-list">
+                    <p class="loading">Loading sessions...</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

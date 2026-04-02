@@ -1,0 +1,11 @@
+node_modules/
+sessions/
+auth_state.json
+.env
+*.mp4
+*.webm
+devices.txt
+wasapi_devices.txt
+devices_output.txt
+debug_devices.js
+list_devices.js
